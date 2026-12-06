@@ -1,0 +1,60 @@
+# Dead Signal
+
+[![Competition](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+[![Rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/ekonevin370/dead-signal/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+[![Reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/ekonevin370/dead-signal/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+
+An original space exploration game built for the make.fun bounty
+[Make the best space exploration game](https://make.fun/bounty/best-space-exploration-game-20261204-1200).
+
+You are not the pilot. You are the **radio operator** at Deep-Space Listening
+Post 7, drawn as a vintage radio console crossed with a paper star chart —
+warm amber on dark charcoal, monospace typewriter type. No flying, no
+shooting, no mining.
+
+Each of nine star systems broadcasts a transmission whose letters **drift
+further out of order in real time** the longer you take. Spend your one
+resource, **Signal Integrity**, to JUMP your listening array into range of a
+system (farther systems cost more), then reconstruct the original message by
+typing it — green letters sit in their true place, red ones are wrong. Let a
+message decay fully and it collapses (−10 Integrity); wrong decodes cost −8;
+clean decodes restore +12. Drift ticks faster in later systems.
+
+Every decode reveals that system's coordinates: it is pinned on the **paper
+star chart**, and its discovery is written into the **Captain's Log**. The
+nine messages build one story — a lost fleet, a hunter that follows sound,
+and a reply that must be sent in static, not words. Chart all nine before
+Integrity runs out to earn the rank **Listener of the Void**.
+
+## Play it
+
+No install and no network: serve the `game/` folder with any static file
+server and open `index.html` in a desktop browser.
+
+```sh
+node serve.ts        # then open http://localhost:8080
+```
+
+## Hand it in
+
+`main.ts` (Node 22, standard library only) copies `game/` and `screenshots/`
+to `/output` and writes `dossier.json` with the vendored `buildDossier`:
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+## Layout
+
+- `game/index.html` — the console page and its three screens
+- `game/styles.css` — the amber-on-charcoal console / paper-chart look
+- `game/src/signals.js` — the nine transmissions, coordinates and log lore
+- `game/src/scramble.js` — progressive drift scrambling and letter feedback
+- `game/src/game.js` — integrity, jumps, drift/decay, decoding and the run
+- `game/src/ui.js` — the console, star chart and Captain's Log rendering
+- `game/src/shots.js` — the `?shot=` scenes used for the screenshots
+- `game/src/main.js` — wiring and the escalating drift clock
+- `vendor/makefun-game.ts` — the make.fun dossier library, unchanged
+- `screenshots/` — real renders of the game in a browser
+
+MIT licensed — see `LICENSE`.

@@ -1,0 +1,41 @@
+/* DEAD SIGNAL look: a vintage radio console crossed with a paper star chart —
+   warm amber and sepia ink on dark charcoal, monospace typewriter type throughout. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #171410; color: #e8d9ae; font-family: "Courier New", Courier, monospace; }
+.stage { max-width: 1060px; margin: 0 auto; padding: 18px 20px 28px; }
+.masthead { text-align: center; border: 3px double #c9a227; padding: 14px 10px 10px; background: #201b13; }
+.badge { letter-spacing: 2px; font-size: 12px; color: #c9a227; }
+h1 { margin: 4px 0; font-size: 52px; letter-spacing: 10px; color: #f0c94e; text-shadow: 2px 2px 0 #6b5510; }
+.tagline { margin: 2px 0 6px; font-style: italic; color: #bfae82; }
+.hud { display: flex; justify-content: space-between; margin: 14px 2px 6px; font-weight: bold; letter-spacing: 1px; }
+.integrity-track { height: 18px; border: 2px solid #c9a227; background: #0f0d09; }
+.integrity-fill { height: 100%; transition: width .3s; }
+.integrity-fill.ok { background: #d9a62e; } .integrity-fill.warn { background: #c96a1e; } .integrity-fill.low { background: #b03a1e; }
+.card { border: 2px solid #8a7433; background: #241e14; padding: 18px 22px; margin-top: 14px; box-shadow: 4px 4px 0 #0c0a06; }
+h2 { color: #f0c94e; letter-spacing: 2px; margin-top: 0; }
+.rules p { line-height: 1.45; }
+.good { color: #9fd66a; font-weight: bold; } .bad { color: #ff7a5c; font-weight: bold; }
+.big-button { display: block; margin: 16px auto 4px; padding: 13px 30px; font: inherit; font-size: 19px; font-weight: bold; letter-spacing: 2px; background: #c9a227; color: #171410; border: 3px outset #e8cd6a; cursor: pointer; }
+.big-button:hover { background: #e0b62f; }
+.freq { color: #9fd66a; font-weight: bold; letter-spacing: 1px; margin-bottom: 2px; }
+.drift { color: #ff7a5c; font-size: 13px; margin-top: 0; }
+.console-label { color: #bfae82; font-size: 12px; letter-spacing: 2px; }
+.scrambled { font-size: 30px; letter-spacing: 4px; color: #f0c94e; background: #0f0d09; border: 1px dashed #8a7433; padding: 12px; margin: 4px 0; word-break: break-all; }
+.clue { font-style: italic; color: #bfae82; }
+.tiles { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0; }
+.tile { width: 30px; height: 38px; line-height: 38px; text-align: center; font-size: 20px; font-weight: bold; border: 2px solid #8a7433; background: #171410; }
+.tile-right { color: #9fd66a; border-color: #9fd66a; } .tile-wrong { color: #ff7a5c; border-color: #ff7a5c; } .tile-todo { color: #6f6247; }
+.tile-space { width: 16px; }
+.answer-input { width: 100%; padding: 12px; font: inherit; font-size: 19px; letter-spacing: 2px; background: #0f0d09; color: #f0e3bb; border: 2px solid #c9a227; text-transform: uppercase; }
+.feedback { min-height: 22px; } .feedback-good { color: #9fd66a; } .feedback-bad { color: #ff7a5c; }
+.section-title { color: #f0c94e; letter-spacing: 2px; border-top: 1px solid #8a7433; padding-top: 14px; }
+.star-map { position: relative; height: 300px; background: #efe3bb; color: #3a2f16; border: 3px solid #8a7433; background-image: radial-gradient(#b7a76e 1px, transparent 1px); background-size: 26px 26px; }
+.pin { position: absolute; transform: translate(-50%,-50%); font-size: 20px; text-align: center; }
+.pin span { display: block; font-size: 10px; font-weight: bold; letter-spacing: 1px; white-space: nowrap; }
+.pin-found { color: #7a1f1f; } .pin-live { color: #1f5c7a; } .pin-faint { color: #a4935f; }
+.log-list { line-height: 1.5; color: #d9c98f; }
+.log-list li { margin-bottom: 6px; }
+.rank-line { font-size: 20px; } .rank { color: #f0c94e; font-weight: bold; font-size: 26px; }
+.end-stats { display: flex; gap: 14px; } .stat { flex: 1; text-align: center; border: 2px solid #8a7433; padding: 10px; background: #171410; }
+.stat-value { font-size: 28px; color: #f0c94e; font-weight: bold; } .stat-name { font-size: 12px; color: #bfae82; }
+.foot { text-align: center; color: #6f6247; margin-top: 16px; font-size: 12px; }
