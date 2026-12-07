@@ -2,7 +2,7 @@
 
 import { createGame, driftIntervalMs, driftTick, lockTuneAndJump, arriveAtSignal, startGame, submitDecode, SCREEN_END } from './game.js';
 import { SIGNALS, rankFor } from './signals.js';
-import { tuneTargetAt } from './tune.js';
+import { tuneTargetAt, tuneJumpShift, TUNE_WINDOW_MS } from './tune.js';
 import { render } from './ui.js';
 import { stageShot } from './shots.js';
 
@@ -81,7 +81,18 @@ if (!shot) {
   const handLoop = () => {
     if (game.screen === 'play' && !game.over) {
       if (game.phase === 'tune') {
-        game.tuneTarget = tuneTargetAt(game.index, performance.now() - (game.tuneStartedAt || performance.now()));
+        const elapsed = performance.now() - (game.tuneStartedAt || performance.now());
+        // Signal window (v3): every TUNE_WINDOW_MS the window closes and the
+        // zone jumps to a new home frequency — the chase restarts, no cost.
+        const jumps = Math.floor(elapsed / TUNE_WINDOW_MS);
+        if (jumps !== game.tuneJumps) {
+          game.tuneJumps = jumps;
+          game.tuneJumpShift = tuneJumpShift(jumps);
+          game.feedback = '⚠ SIGNAL WINDOW CLOSED — the zone jumped frequency! Chase it again.';
+          game.feedbackKind = 'bad';
+        }
+        game.tuneWindow = 1 - (elapsed % TUNE_WINDOW_MS) / TUNE_WINDOW_MS;
+        game.tuneTarget = tuneTargetAt(game.index, elapsed, game.tuneJumpShift);
         render(game);
       } else if (game.phase === 'travel') {
         if (arriveAtSignal(game, performance.now())) {

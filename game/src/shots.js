@@ -48,7 +48,22 @@ function stageEndShot(game) {
   game.screen = SCREEN_END;
 }
 
+function stageTuneShot(game) {
+  startGame(game);
+  decodeInto(game, 2);
+  game.phase = 'tune';
+  game.jumped = false;
+  game.jumps = 2;
+  game.integrity = 81;
+  game.tuneNeedle = 14;
+  game.tuneTarget = 24;
+  game.tuneWindow = 0.62;
+  game.feedback = 'The wave is half-tamed — the needle is close. Chase the amber zone before the window closes…';
+  game.feedbackKind = 'good';
+}
+
 export function stageShot(name, game) {
+  if (name === 'tune') { stageTuneShot(game); return 'tune'; }
   if (name === 'play') { stagePlayShot(game); return 'play'; }
   if (name === 'log') { stageLogShot(game); return 'log'; }
   if (name === 'end') { stageEndShot(game); return 'end'; }

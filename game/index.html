@@ -25,7 +25,7 @@
     <h2>How to play — operator's orders</h2>
     <div class="rules">
       <p><strong>📻 Your post:</strong> star systems broadcast garbled transmissions. You never fly, shoot or mine — you <strong>listen</strong>, from this vintage console.</p>
-      <p><strong>🎚️ TUNE THE SIGNAL — the verb:</strong> before every jump you tune the receiver <em>by hand</em>. The target frequency zone <strong>drifts along the dial</strong> and will not sit still — slide the needle (drag the slider, or ◀ ▶ arrow keys) to chase it, then press <strong>LOCK &amp; JUMP</strong>. A <span class="good">PERFECT or CLEAN lock</span> makes the message's letters drift <strong>slowly</strong> and earns a small Integrity bonus; a <span class="bad">BAD lock</span> makes them slide <strong>fast</strong>. Your hands set your difficulty.</p>
+      <p><strong>🎚️ TUNE THE SIGNAL — the verb:</strong> before every jump you tune the receiver <em>by hand</em>. The target frequency zone <strong>drifts along the dial</strong> and will not sit still — slide the needle (drag the slider, or ◀ ▶ arrow keys) to chase it, then press <strong>LOCK &amp; JUMP</strong>. A <span class="good">PERFECT or CLEAN lock</span> makes the message's letters drift <strong>slowly</strong> and earns a small Integrity bonus; a <span class="bad">BAD lock</span> makes them slide <strong>fast</strong>. Your hands set your difficulty. Watch the <strong>waveform</strong>: jagged static smooths into a clean line as you near the frequency. And mind the <strong>signal window</strong> — when it empties, the zone jumps frequency and the chase restarts.</p>
       <p><strong>⌨️ The decode:</strong> read the scrambled transmission and its context clue, then <strong>type the original message</strong> and press DECODE (or Enter). Letters turn <span class="good">green</span> in their true place, <span class="bad">red</span> when wrong.</p>
       <p><strong>🛰️ The JUMP:</strong> locking spends <strong>Signal Integrity</strong> (the resource bar above) to send your pulse <strong>travelling along the star-chart route</strong> to the system — farther systems cost more, and you watch the marker cross the chart. Choose well: Integrity is all you have.</p>
       <p><strong>🌀 The twist — DRIFT:</strong> after a jump, the longer a signal sits, the further its letters <strong>drift out of order</strong> in real time — faster and faster in later systems — and Integrity drains. Let a message <strong>decay fully</strong> and it collapses: −10. Wrong decodes cost −8. Clean decodes restore +12.</p>
@@ -40,6 +40,9 @@
     <p id="freq-label" class="freq">▸ INCOMING</p>
     <div id="tune-panel" class="tune-panel">
       <p class="console-label">🎚 TUNE THE SIGNAL — CHASE THE DRIFTING ZONE, THEN LOCK</p>
+      <canvas id="tune-wave" class="tune-wave" width="880" height="72"></canvas>
+      <p class="console-label">SIGNAL WINDOW — IF IT EMPTIES, THE ZONE JUMPS FREQUENCY</p>
+      <div class="window-track"><div id="window-fill" class="window-fill"></div></div>
       <div class="tune-dial" id="tune-dial">
         <div class="tune-zone" id="tune-zone"></div>
         <div class="tune-needle" id="tune-needle"></div>

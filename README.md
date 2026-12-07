@@ -12,6 +12,13 @@ Post 7, drawn as a vintage radio console crossed with a paper star chart —
 warm amber on dark charcoal, monospace typewriter type. No flying, no
 shooting, no mining.
 
+**New in v3:** the tuning dial is now a real oscilloscope — a live
+**waveform** that flattens from jagged static into a clean carrier line as
+your needle nears the frequency — and a **signal window** pressures every
+tune: let it empty and the target zone jumps frequency and the chase
+restarts. The screenshots lead with the tune itself: dial, wave and needle
+mid-chase.
+
 **New in v2 — TUNE THE SIGNAL:** before every jump you tune the receiver by
 hand. A target frequency zone **drifts along the tuning dial** and will not
 sit still; you slide the needle (drag, or arrow keys) to chase it and LOCK.

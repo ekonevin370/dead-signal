@@ -13,10 +13,20 @@ export function tuneTargetBase(index) {
   return ((index * 47 + 23) % 141) - 70;
 }
 
-/** The target zone never sits still: it sways along the dial in real time. */
-export function tuneTargetAt(index, elapsedMs) {
+/** The target zone never sits still: it sways along the dial in real time.
+ *  `shift` is the SIGNAL WINDOW jump (v3): when the window empties, the zone
+ *  jumps to a new home frequency and the chase starts over. */
+export function tuneTargetAt(index, elapsedMs, shift = 0) {
   const sway = Math.sin(elapsedMs / 900) * 14 + Math.sin(elapsedMs / 340) * 5;
-  return Math.max(-92, Math.min(92, tuneTargetBase(index) + sway));
+  return Math.max(-92, Math.min(92, tuneTargetBase(index) + shift + sway));
+}
+
+/** How long the operator has before the signal window closes and the zone jumps. */
+export const TUNE_WINDOW_MS = 7000;
+
+/** The zone's home shift after `jumps` window expiries: deterministic, well-spread. */
+export function tuneJumpShift(jumps) {
+  return jumps === 0 ? 0 : ((jumps * 67) % 121) - 60;
 }
 
 /** Grade a lock by how far the needle sits from the target zone's centre. */

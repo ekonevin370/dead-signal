@@ -52,6 +52,34 @@ function renderConsole(game) {
 
 const dialPct = (v) => `${((v + 100) / 200) * 100}%`;
 
+/** The oscilloscope (v3): a wild, jagged wave while the needle is far from the
+ *  zone, flattening into a clean carrier line as the operator gets on frequency.
+ *  Jaggedness is a deterministic function of the needle's distance, so a still
+ *  screenshot and a live console at the same distance show the same wave. */
+function drawWave(game) {
+  const canvas = el('tune-wave');
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext('2d');
+  const { width, height } = canvas;
+  const off = Math.abs(game.tuneNeedle - game.tuneTarget);
+  const wild = Math.max(0, Math.min(1, off / 60)); // 1 = pure static, 0 = locked on
+  ctx.fillStyle = '#0f0d09';
+  ctx.fillRect(0, 0, width, height);
+  ctx.strokeStyle = 'rgba(201,162,39,.25)';
+  ctx.beginPath(); ctx.moveTo(0, height / 2); ctx.lineTo(width, height / 2); ctx.stroke();
+  ctx.strokeStyle = wild < 0.12 ? '#9fd66a' : '#e8b93e';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  const t = performance.now() / 300;
+  for (let x = 0; x <= width; x += 4) {
+    const carrier = Math.sin(x / 46 + t) * (3 + wild * 5);
+    const jag = wild * Math.sin(x / 7 + t * 3.1) * 9 * Math.sin(x / 23 - t * 1.7);
+    const y = height / 2 + carrier + jag;
+    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+}
+
 /** The tuning dial: a drifting amber target zone and the operator's needle on it. */
 function renderTune(game, signal) {
   const panel = el('tune-panel');
@@ -59,6 +87,9 @@ function renderTune(game, signal) {
   if (game.phase === 'tune') {
     panel.style.display = '';
     lock.style.display = 'none';
+    drawWave(game);
+    el('window-fill').style.width = `${Math.round(game.tuneWindow * 100)}%`;
+    el('window-fill').className = `window-fill ${game.tuneWindow > 0.45 ? 'ok' : game.tuneWindow > 0.2 ? 'warn' : 'low'}`;
     el('tune-zone').style.left = dialPct(game.tuneTarget - 13);
     el('tune-zone').style.width = '13%';
     el('tune-needle').style.left = dialPct(game.tuneNeedle);

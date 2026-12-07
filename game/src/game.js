@@ -33,6 +33,9 @@ export function createGame() {
     tuneTarget: 0,       // live centre of the drifting target zone
     tuneQuality: null,   // lockQuality() result once locked
     tuneStartedAt: 0,    // ms timestamp the tune phase began (set by main.js)
+    tuneWindow: 1,       // v3: fraction of the signal window left before the zone jumps
+    tuneJumps: 0,        // v3: how many times the zone has jumped this signal
+    tuneJumpShift: 0,    // v3: the zone's current home shift after jumps
     travel: null,        // { from:{x,y}, to:{x,y}, startedAt } while the pulse travels
     over: false,
     won: false,
@@ -143,6 +146,9 @@ export function submitDecode(game) {
     game.tuneNeedle = 0;
     game.tuneQuality = null;
     game.travel = null;
+    game.tuneWindow = 1;
+    game.tuneJumps = 0;
+    game.tuneJumpShift = 0;
     if (game.index >= SIGNALS.length) endRun(game, true);
     return true;
   }
