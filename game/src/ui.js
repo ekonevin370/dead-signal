@@ -3,7 +3,8 @@
 
 import { SIGNALS } from './signals.js';
 import { scrambleMessage, letterStates } from './scramble.js';
-import { currentSignal, jumpCost, SCREEN_END, SCREEN_HOWTO } from './game.js';
+import { currentSignal, jumpCost, TRAVEL_MS, SCREEN_END, SCREEN_HOWTO } from './game.js';
+import { tuneHint } from './tune.js';
 
 const el = (id) => document.getElementById(id);
 
@@ -24,12 +25,14 @@ function renderConsole(game) {
   const signal = currentSignal(game);
   if (!signal) return;
   el('freq-label').textContent = `▸ INCOMING ${signal.freq} MHz — ${signal.system}`;
-  el('jump-button').style.display = game.jumped ? 'none' : '';
-  el('jump-button').textContent = `🛰 JUMP ARRAY TO ${signal.system} — COST ${jumpCost(game)} INTEGRITY`;
-  el('drift-label').textContent = game.jumped
+  renderTune(game, signal);
+  el('jump-button').textContent = `🎚 LOCK & JUMP TO ${signal.system} — COST ${jumpCost(game)} INTEGRITY`;
+  el('drift-label').textContent = game.phase === 'decode'
     ? `DRIFT LEVEL ${game.drift} — the longer you wait, the further the letters slide`
-    : 'OUT OF RANGE — the array must JUMP before this signal can be decoded';
-  el('scrambled-label').textContent = game.jumped ? scrambleMessage(signal.message, game.drift) : '≈ static ≈ static ≈ static ≈';
+    : game.phase === 'travel'
+      ? 'PULSE IN TRANSIT — watch it cross the chart below…'
+      : 'OUT OF RANGE — TUNE the signal and LOCK & JUMP before it can be decoded';
+  el('scrambled-label').textContent = game.phase === 'decode' ? scrambleMessage(signal.message, game.drift) : '≈ static ≈ static ≈ static ≈';
   el('clue-label').textContent = `CONTEXT: ${signal.clue}`;
   const tiles = el('tiles');
   tiles.innerHTML = '';
@@ -47,9 +50,80 @@ function renderConsole(game) {
   fb.className = `feedback feedback-${game.feedbackKind}`;
 }
 
+const dialPct = (v) => `${((v + 100) / 200) * 100}%`;
+
+/** The tuning dial: a drifting amber target zone and the operator's needle on it. */
+function renderTune(game, signal) {
+  const panel = el('tune-panel');
+  const lock = el('lock-label');
+  if (game.phase === 'tune') {
+    panel.style.display = '';
+    lock.style.display = 'none';
+    el('tune-zone').style.left = dialPct(game.tuneTarget - 13);
+    el('tune-zone').style.width = '13%';
+    el('tune-needle').style.left = dialPct(game.tuneNeedle);
+    const slider = el('tune-slider');
+    if (document.activeElement !== slider && Number(slider.value) !== Math.round(game.tuneNeedle)) {
+      slider.value = String(Math.round(game.tuneNeedle));
+    }
+    el('tune-hint').textContent = tuneHint(game.tuneNeedle, game.tuneTarget);
+  } else {
+    panel.style.display = 'none';
+    if (game.tuneQuality) {
+      lock.style.display = '';
+      const q = game.tuneQuality;
+      lock.textContent = `🎚 ${q.label} — needle ${Math.round(q.off)} off · drift ${q.driftFactor >= 1.4 ? 'SLOWED' : q.driftFactor < 0.95 ? 'HURRIED' : 'steady'} by your lock`;
+      lock.className = `lock-label lock-${q.id}`;
+    } else {
+      lock.style.display = 'none';
+    }
+  }
+}
+
 function renderMap(game) {
   const map = el('star-map');
   map.innerHTML = '';
+  // Route lines: the travelled path is inked onto the paper chart for good —
+  // home post -> each charted system, in the order the pulse visited them.
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'route-layer');
+  svg.setAttribute('viewBox', '0 0 100 100');
+  svg.setAttribute('preserveAspectRatio', 'none');
+  const home = { x: 6, y: 88 };
+  const path = [home, ...game.charted];
+  for (let i = 1; i < path.length; i++) {
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', path[i - 1].x); line.setAttribute('y1', path[i - 1].y);
+    line.setAttribute('x2', path[i].x); line.setAttribute('y2', path[i].y);
+    line.setAttribute('class', 'route-line');
+    svg.appendChild(line);
+  }
+  if (game.travel) {
+    const t = game.travel;
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', t.from.x); line.setAttribute('y1', t.from.y);
+    line.setAttribute('x2', t.to.x); line.setAttribute('y2', t.to.y);
+    line.setAttribute('class', 'route-line route-live');
+    svg.appendChild(line);
+  }
+  map.appendChild(svg);
+  const homePin = document.createElement('div');
+  homePin.className = 'pin pin-home';
+  homePin.style.left = `${home.x}%`;
+  homePin.style.top = `${home.y}%`;
+  homePin.innerHTML = `⌂<span>POST 7</span>`;
+  map.appendChild(homePin);
+  // The travelling pulse: a bright marker gliding along the live route line.
+  if (game.travel) {
+    const t = game.travel;
+    const p = Math.max(0, Math.min(1, (performance.now() - t.startedAt) / TRAVEL_MS));
+    const marker = document.createElement('div');
+    marker.className = 'travel-marker';
+    marker.style.left = `${t.from.x + (t.to.x - t.from.x) * p}%`;
+    marker.style.top = `${t.from.y + (t.to.y - t.from.y) * p}%`;
+    marker.textContent = '➤';
+    map.appendChild(marker);
+  }
   for (const signal of SIGNALS) {
     const pin = document.createElement('div');
     const found = game.charted.includes(signal);

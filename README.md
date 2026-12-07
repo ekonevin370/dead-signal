@@ -12,6 +12,15 @@ Post 7, drawn as a vintage radio console crossed with a paper star chart —
 warm amber on dark charcoal, monospace typewriter type. No flying, no
 shooting, no mining.
 
+**New in v2 — TUNE THE SIGNAL:** before every jump you tune the receiver by
+hand. A target frequency zone **drifts along the tuning dial** and will not
+sit still; you slide the needle (drag, or arrow keys) to chase it and LOCK.
+Your lock *is* your difficulty: a PERFECT or CLEAN lock slows the coming
+drift and earns a small Integrity bonus, a BAD lock makes the letters slide
+fast. Locking sends a pulse **travelling along a drawn route on the star
+chart** — no teleporting; you watch it cross the paper map, and every
+travelled route stays inked on the chart.
+
 Each of nine star systems broadcasts a transmission whose letters **drift
 further out of order in real time** the longer you take. Spend your one
 resource, **Signal Integrity**, to JUMP your listening array into range of a
@@ -50,7 +59,8 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 - `game/styles.css` — the amber-on-charcoal console / paper-chart look
 - `game/src/signals.js` — the nine transmissions, coordinates and log lore
 - `game/src/scramble.js` — progressive drift scrambling and letter feedback
-- `game/src/game.js` — integrity, jumps, drift/decay, decoding and the run
+- `game/src/tune.js` — TUNE THE SIGNAL: the drifting target zone and lock grading
+- `game/src/game.js` — integrity, tune locks, travel, drift/decay, decoding and the run
 - `game/src/ui.js` — the console, star chart and Captain's Log rendering
 - `game/src/shots.js` — the `?shot=` scenes used for the screenshots
 - `game/src/main.js` — wiring and the escalating drift clock

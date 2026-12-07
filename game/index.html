@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DEAD SIGNAL — a radio operator's space exploration game</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,19 +25,31 @@
     <h2>How to play — operator's orders</h2>
     <div class="rules">
       <p><strong>📻 Your post:</strong> star systems broadcast garbled transmissions. You never fly, shoot or mine — you <strong>listen</strong>, from this vintage console.</p>
+      <p><strong>🎚️ TUNE THE SIGNAL — the verb:</strong> before every jump you tune the receiver <em>by hand</em>. The target frequency zone <strong>drifts along the dial</strong> and will not sit still — slide the needle (drag the slider, or ◀ ▶ arrow keys) to chase it, then press <strong>LOCK &amp; JUMP</strong>. A <span class="good">PERFECT or CLEAN lock</span> makes the message's letters drift <strong>slowly</strong> and earns a small Integrity bonus; a <span class="bad">BAD lock</span> makes them slide <strong>fast</strong>. Your hands set your difficulty.</p>
       <p><strong>⌨️ The decode:</strong> read the scrambled transmission and its context clue, then <strong>type the original message</strong> and press DECODE (or Enter). Letters turn <span class="good">green</span> in their true place, <span class="bad">red</span> when wrong.</p>
-      <p><strong>🛰️ The JUMP:</strong> each signal is out of range until you spend <strong>Signal Integrity</strong> (the resource bar above) to JUMP your listening array to it — farther systems cost more. Choose well: Integrity is all you have.</p>
+      <p><strong>🛰️ The JUMP:</strong> locking spends <strong>Signal Integrity</strong> (the resource bar above) to send your pulse <strong>travelling along the star-chart route</strong> to the system — farther systems cost more, and you watch the marker cross the chart. Choose well: Integrity is all you have.</p>
       <p><strong>🌀 The twist — DRIFT:</strong> after a jump, the longer a signal sits, the further its letters <strong>drift out of order</strong> in real time — faster and faster in later systems — and Integrity drains. Let a message <strong>decay fully</strong> and it collapses: −10. Wrong decodes cost −8. Clean decodes restore +12.</p>
       <p><strong>🗺️ Exploration:</strong> every decoded message reveals that system's coordinates — it is pinned on the <strong>paper star chart</strong> — and is written into the <strong>Captain's Log of discoveries</strong>. Nine systems, one hidden story.</p>
       <p><strong>🏆 The end:</strong> chart all nine before Integrity reaches zero to earn the rank <strong>Listener of the Void</strong>.</p>
-      <p><strong>Controls:</strong> keyboard to type, Enter or the DECODE button to submit, mouse for buttons.</p>
+      <p><strong>Controls:</strong> drag the tuning slider or use ◀ ▶ arrow keys to chase the zone, LOCK &amp; JUMP button to lock, keyboard to type, Enter or the DECODE button to submit.</p>
     </div>
     <button id="start-button" class="big-button" type="button">▶ Take your post</button>
   </section>
 
   <section id="screen-play" class="card" style="display:none">
     <p id="freq-label" class="freq">▸ INCOMING</p>
-    <button id="jump-button" class="big-button" type="button">🛰 JUMP</button>
+    <div id="tune-panel" class="tune-panel">
+      <p class="console-label">🎚 TUNE THE SIGNAL — CHASE THE DRIFTING ZONE, THEN LOCK</p>
+      <div class="tune-dial" id="tune-dial">
+        <div class="tune-zone" id="tune-zone"></div>
+        <div class="tune-needle" id="tune-needle"></div>
+      </div>
+      <input id="tune-slider" class="tune-slider" type="range" min="-100" max="100" step="1" value="0"
+        aria-label="Tuning needle: slide to chase the drifting frequency zone">
+      <p id="tune-hint" class="tune-hint">· slide the needle into the amber zone ·</p>
+      <button id="jump-button" class="big-button" type="button">🎚 LOCK &amp; JUMP</button>
+    </div>
+    <p id="lock-label" class="lock-label" style="display:none"></p>
     <p id="drift-label" class="drift">DRIFT LEVEL 0</p>
     <p class="console-label">RECEIVED TRANSMISSION (SCRAMBLED):</p>
     <p id="scrambled-label" class="scrambled"></p>

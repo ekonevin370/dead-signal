@@ -16,6 +16,8 @@ function stagePlayShot(game) {
   startGame(game);
   decodeInto(game, 2);
   game.jumped = true;
+  game.phase = 'decode';
+  game.tuneQuality = { id: 'clean', label: 'CLEAN LOCK', driftFactor: 1.4, bonus: 3, off: 7 };
   game.jumps = 3;
   game.integrity = 74;
   game.drift = 5;
@@ -28,6 +30,8 @@ function stageLogShot(game) {
   startGame(game);
   decodeInto(game, 5);
   game.jumped = true;
+  game.phase = 'decode';
+  game.tuneQuality = { id: 'perfect', label: 'PERFECT LOCK', driftFactor: 1.9, bonus: 5, off: 2 };
   game.jumps = 6;
   game.integrity = 88;
   game.drift = 2;
