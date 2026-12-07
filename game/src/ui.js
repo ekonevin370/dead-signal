@@ -98,6 +98,14 @@ function renderTune(game, signal) {
       slider.value = String(Math.round(game.tuneNeedle));
     }
     el('tune-hint').textContent = tuneHint(game.tuneNeedle, game.tuneTarget);
+    // Live radio numbers (v4): the needle and target as real frequencies,
+    // dial -100..100 mapped to ±2.00 MHz around the signal's home frequency.
+    const base = parseFloat(signal.freq);
+    const mhz = (v) => (base + v / 50).toFixed(2);
+    el('tune-readout').textContent = `NEEDLE ${mhz(game.tuneNeedle)} MHz · TARGET ${mhz(game.tuneTarget)} MHz`;
+    const scale = el('tune-scale').children;
+    for (let i = 0; i < 5; i++) scale[i].textContent = mhz(-100 + i * 50);
+    el('lock-stamp').style.display = 'none';
   } else {
     panel.style.display = 'none';
     if (game.tuneQuality) {
@@ -105,6 +113,14 @@ function renderTune(game, signal) {
       const q = game.tuneQuality;
       lock.textContent = `🎚 ${q.label} — needle ${Math.round(q.off)} off · drift ${q.driftFactor >= 1.4 ? 'SLOWED' : q.driftFactor < 0.95 ? 'HURRIED' : 'steady'} by your lock`;
       lock.className = `lock-label lock-${q.id}`;
+      // The stamp (v4): slams on while the pulse travels, gone by the decode.
+      const stamp = el('lock-stamp');
+      if (game.phase === 'travel') {
+        stamp.style.display = '';
+        stamp.textContent = `✦ ${q.label} — CARRIER ACQUIRED ✦`;
+      } else {
+        stamp.style.display = 'none';
+      }
     } else {
       lock.style.display = 'none';
     }
@@ -138,6 +154,19 @@ function renderMap(game) {
     svg.appendChild(line);
   }
   map.appendChild(svg);
+  // Chart dressing (v4): a compass rose and survey coordinates inked on the paper.
+  const compass = document.createElement('div');
+  compass.className = 'map-compass';
+  compass.innerHTML = `✛<span>N</span>`;
+  map.appendChild(compass);
+  const coordTL = document.createElement('div');
+  coordTL.className = 'map-coord map-coord-tl';
+  coordTL.textContent = 'SECTOR K-7 · SURVEY 2089';
+  map.appendChild(coordTL);
+  const coordBR = document.createElement('div');
+  coordBR.className = 'map-coord map-coord-br';
+  coordBR.textContent = 'RA 04h 12m · DEC +22° 41′';
+  map.appendChild(coordBR);
   const homePin = document.createElement('div');
   homePin.className = 'pin pin-home';
   homePin.style.left = `${home.x}%`;

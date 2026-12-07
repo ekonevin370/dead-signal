@@ -61,6 +61,9 @@ function renderEnd() {
   document.getElementById('end-charted').textContent = `${game.charted.length} / ${SIGNALS.length}`;
   document.getElementById('end-clean').textContent = String(game.cleanDecodes);
   document.getElementById('end-integrity').textContent = `${game.integrity}%`;
+  document.getElementById('end-perfect').textContent = String(game.locks.perfect);
+  document.getElementById('end-tune-line').textContent =
+    `Tuning record: PERFECT ×${game.locks.perfect} · CLEAN ×${game.locks.clean} · ROUGH ×${game.locks.rough} · BAD ×${game.locks.bad} — your hands set every drift.`;
 }
 
 // The drift clock: real time is the enemy, and it ticks faster for later signals.

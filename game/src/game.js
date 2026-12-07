@@ -33,6 +33,7 @@ export function createGame() {
     tuneTarget: 0,       // live centre of the drifting target zone
     tuneQuality: null,   // lockQuality() result once locked
     tuneStartedAt: 0,    // ms timestamp the tune phase began (set by main.js)
+    locks: { perfect: 0, clean: 0, rough: 0, bad: 0 }, // v4: the operator's tuning record
     tuneWindow: 1,       // v3: fraction of the signal window left before the zone jumps
     tuneJumps: 0,        // v3: how many times the zone has jumped this signal
     tuneJumpShift: 0,    // v3: the zone's current home shift after jumps
@@ -65,6 +66,7 @@ export function lockTuneAndJump(game, nowMs) {
   if (game.phase !== 'tune' || game.over || !currentSignal(game)) return false;
   const quality = lockQuality(game.tuneNeedle, game.tuneTarget);
   game.tuneQuality = quality;
+  game.locks[quality.id] += 1;
   const cost = jumpCost(game);
   game.integrity -= cost;
   if (quality.bonus > 0) game.integrity = Math.min(START_INTEGRITY, game.integrity + quality.bonus);

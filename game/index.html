@@ -47,11 +47,14 @@
         <div class="tune-zone" id="tune-zone"></div>
         <div class="tune-needle" id="tune-needle"></div>
       </div>
+      <div class="tune-scale" id="tune-scale"><span></span><span></span><span></span><span></span><span></span></div>
+      <p id="tune-readout" class="tune-readout">NEEDLE — MHz · TARGET — MHz</p>
       <input id="tune-slider" class="tune-slider" type="range" min="-100" max="100" step="1" value="0"
         aria-label="Tuning needle: slide to chase the drifting frequency zone">
       <p id="tune-hint" class="tune-hint">· slide the needle into the amber zone ·</p>
       <button id="jump-button" class="big-button" type="button">🎚 LOCK &amp; JUMP</button>
     </div>
+    <div id="lock-stamp" class="lock-stamp" style="display:none">CARRIER ACQUIRED</div>
     <p id="lock-label" class="lock-label" style="display:none"></p>
     <p id="drift-label" class="drift">DRIFT LEVEL 0</p>
     <p class="console-label">RECEIVED TRANSMISSION (SCRAMBLED):</p>
@@ -78,7 +81,9 @@
       <div class="stat"><div class="stat-value" id="end-charted">0 / 9</div><div class="stat-name">Systems charted</div></div>
       <div class="stat"><div class="stat-value" id="end-clean">0</div><div class="stat-name">Clean decodes</div></div>
       <div class="stat"><div class="stat-value" id="end-integrity">0%</div><div class="stat-name">Integrity left</div></div>
+      <div class="stat"><div class="stat-value" id="end-perfect">0</div><div class="stat-name">Perfect locks</div></div>
     </div>
+    <p id="end-tune-line" class="note"></p>
     <button id="again-button" class="big-button" type="button">↻ Take the watch again</button>
   </section>
 

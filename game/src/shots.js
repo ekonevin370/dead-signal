@@ -42,6 +42,7 @@ function stageEndShot(game) {
   startGame(game);
   decodeInto(game, SIGNALS.length);
   game.cleanDecodes = 6;
+  game.locks = { perfect: 4, clean: 3, rough: 1, bad: 1 };
   game.integrity = 63;
   game.over = true;
   game.won = true;
